@@ -10,30 +10,47 @@
     const list = window.PROJECTS;
     const i = list.findIndex((p) => p.slug === params.get("p"));
     if (i < 0) {
-      el.innerHTML = `<div class="wrap section"><p class="notice">That project doesn't exist. <a href="index.html#projects">See all projects</a>.</p></div>`;
+      el.innerHTML = `<div class="wrap section"><p class="notice">That project doesn't exist. <a href="projects.html">See all projects</a>.</p></div>`;
       return;
     }
     const p = list[i];
     const next = list[(i + 1) % list.length];
     const art = window.projectArt(p);
     document.title = `${p.title} | ${window.SITE.name}`;
+    // Feature image (if any) replaces the built-in mock-up in the header.
+    const visual = p.image
+      ? `<figure class="big-art has-img"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" decoding="async"></figure>`
+      : `<div class="big-art" style="${art.style}" aria-hidden="true">${art.html}</div>`;
+    // Architecture diagrams under "How it works". Each opens full size in a new tab.
+    const diagrams = (p.architecture || [])
+      .map(
+        (d) => `
+        <figure class="arch">
+          <a href="${esc(d.src)}" target="_blank" rel="noopener" title="Open full size">
+            <img src="${esc(d.src)}" alt="${esc(d.alt || "")}" loading="lazy" decoding="async"${d.width ? ` width="${+d.width}" height="${+d.height}"` : ""}>
+          </a>
+          ${d.caption ? `<figcaption>${esc(d.caption)}</figcaption>` : ""}
+        </figure>`,
+      )
+      .join("");
     el.innerHTML = `
       <section class="page-hero">
         <div class="wrap page-hero-inner two-col" style="align-items:end">
           <div>
-            <a class="back" href="index.html#projects">All projects</a>
+            <a class="back" href="projects.html">All projects</a>
             <p class="eyebrow" style="margin-top:40px">${esc(p.area)}</p>
             <h1>${esc(p.title)}</h1>
             <p class="lead">${esc(p.overview)}</p>
             <p class="eyebrow" style="margin-top:24px">${esc(p.context)}</p>
           </div>
-          <div class="big-art" style="${art.style}" aria-hidden="true">${art.html}</div>
+          ${visual}
         </div>
       </section>
       <section class="section">
         <div class="wrap">
           <h2 class="h-section" style="margin-bottom:48px">How it works</h2>
           <ol class="steps">${p.pipeline.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+          ${diagrams}
         </div>
       </section>
       <section class="section">
@@ -54,6 +71,11 @@
           <strong>${esc(next.title)}</strong>
         </a>
       </div>`;
+  }
+
+  /* ---------- All projects: same grid as the home page ---------- */
+  function projectsPage() {
+    document.getElementById("all-projects").innerHTML = window.PROJECTS.map((p, i) => window.projectCard(p, i === 0)).join("");
   }
 
   /* ---------- Blog list ---------- */
@@ -126,6 +148,7 @@
           ${post.description ? `<p class="lead">${esc(post.description)}</p>` : ""}
           <p class="eyebrow article-meta">${esc(window.SITE.name)} / ${post.minutes} min read${post.tags.length ? ` / ${post.tags.map(esc).join(", ")}` : ""}</p>
         </header>
+        ${post.image ? `<figure class="post-cover"><img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" decoding="async"></figure>` : ""}
         <div class="prose">${renderMarkdown(post.body)}</div>
         <nav class="post-nav" aria-label="More posts" id="post-nav"></nav>`;
 
@@ -154,9 +177,22 @@
     update();
   }
 
+  // Images load lazily. An image alone in its paragraph becomes a figure, and its
+  // "title" text becomes the caption: ![Alt text](images/blog/slug/pic.webp "Caption")
+  const imgTag = (t) =>
+    `<img src="${esc(t.href)}" alt="${esc(t.text || "")}" loading="lazy" decoding="async">`;
   // Code blocks get highlighting and an optional title="file.py"; headings get ids for links.
   window.marked?.use({
     renderer: {
+      image(token) {
+        return imgTag(token);
+      },
+      paragraph(token) {
+        const t = (token.tokens || []).filter((x) => !(x.type === "text" && !x.text.trim()));
+        if (t.length !== 1 || t[0].type !== "image") return false;
+        const img = t[0];
+        return `<figure class="figure">${imgTag(img)}${img.title ? `<figcaption>${esc(img.title)}</figcaption>` : ""}</figure>\n`;
+      },
       code({ text: code, lang }) {
         const info = (lang || "").trim();
         const language = info.split(/\s+/)[0] || "";
@@ -181,6 +217,7 @@
   });
 
   if (page === "project") projectPage();
+  if (page === "projects") projectsPage();
   if (page === "blog") blogPage();
   if (page === "post") postPage();
 })();

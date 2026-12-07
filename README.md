@@ -2,6 +2,8 @@
 
 A static portfolio site made with plain HTML, CSS and JavaScript. There is no build step, so GitHub Pages can serve it as it is.
 
+**Adding a project or a blog post?** Follow [AGENTS.md](AGENTS.md). It covers every field, the image sizes, and how to make a feature image and convert images to WebP.
+
 ## Run it locally
 
 The site loads blog posts with `fetch`, and browsers block that for pages opened straight from disk (`file://`). Serve the folder instead:
@@ -49,6 +51,8 @@ Maths is rendered with KaTeX:
 
 Code blocks are highlighted. Add a file name like this: ` ```python title="train.py" `.
 
+Images go in `images/blog/<slug>/` as WebP. An image on its own line becomes a figure with a caption, and `image:` in the header adds a cover. See [AGENTS.md](AGENTS.md).
+
 To hide a post, add `draft: true` to its header or remove it from `posts.json`. `blog/posts/writing-guide.md` is an example of every feature and is hidden this way.
 
 ## Edit your details
@@ -57,7 +61,7 @@ All the content lives in `js/data.js`:
 
 - `SITE`: your name, role, email, links and the CV path.
 - `EXPERIENCE`: the timeline entries, newest first.
-- `PROJECTS`: the project cards and the project detail pages (`project.html?p=<slug>`).
+- `PROJECTS`: the project cards and pages. The home page shows the first five; `projects.html` shows all of them. Each project can have a feature `image` and `architecture` diagrams; see [AGENTS.md](AGENTS.md).
 - `TOOLS`: the scrolling tools strip under the hero. Each tool has a name and an `icon`: an official logo saved in `images/tools/` (LangChain, LangGraph, Google Cloud, Vertex AI) or a Devicon / Simple Icons CDN URL. Large Language Models uses a drawn `glyph` from `js/home.js`.
 - `SITE.x`: your X profile link. The X icon in the hero appears once it is set.
 
@@ -73,7 +77,8 @@ Each timeline entry shows a lettered tile until it has a logo. To use a logo:
 ## Files
 
 ```
-index.html         home: hero, experience, projects, writing, contact
+index.html         home: hero, experience, projects (first 5), writing, contact
+projects.html      every project
 project.html       project detail page
 blog.html          all posts
 post.html          one post (Markdown + KaTeX + highlight.js, loaded from a CDN)
@@ -84,6 +89,8 @@ js/home.js         home page rendering and animations
 js/pages.js        project, blog and post pages
 blog/posts/        Markdown posts
 blog/posts.json    which posts are published
-images/            photos (hero.jpg and portrait.jpg are cropped from the originals)
+images/            photos, logos, tool icons, and project and blog images (WebP)
+scripts/to-webp.py converts images to WebP
+AGENTS.md          how to add projects and posts (for people and AI agents)
 assets/            CV and certificate
 ```

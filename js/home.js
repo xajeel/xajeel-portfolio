@@ -31,20 +31,10 @@
     </li>`,
   ).join("");
 
-  document.getElementById("project-grid").innerHTML = window.PROJECTS.map((p, i) => {
-    const art = window.projectArt(p);
-    return `
-    <article class="proj${i === 0 ? " featured" : ""}">
-      <div class="proj-text">
-        <p class="eyebrow">${esc(p.area)}</p>
-        <h3><a href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a></h3>
-        <p>${esc(p.tagline)}</p>
-        <ul class="chips">${p.stack.slice(0, 4).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-        <a class="link-arrow" href="project.html?p=${esc(p.slug)}" aria-label="Read about ${esc(p.title)}">Read more</a>
-      </div>
-      <div class="proj-art" style="${art.style}" aria-hidden="true">${art.html}</div>
-    </article>`;
-  }).join("");
+  // Home shows the first five projects; projects.html shows them all.
+  document.getElementById("project-grid").innerHTML = window.PROJECTS.slice(0, 5)
+    .map((p, i) => window.projectCard(p, i === 0))
+    .join("");
 
   const postList = document.getElementById("post-list");
   window

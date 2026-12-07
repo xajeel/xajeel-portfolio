@@ -52,6 +52,18 @@ for epoch in range(epochs):
         optimizer.step()
 ```
 
+## Images
+
+Put a post's images in `images/blog/<post-slug>/` as `.webp` files, and link them without a leading slash. An image on its own line becomes a figure, and the text in quotes becomes its caption:
+
+```markdown
+![Muhammad Sajeel on stage](images/hero.jpg "An image on its own line, with a caption.")
+```
+
+![Muhammad Sajeel on stage](images/hero.jpg "An image on its own line, with a caption.")
+
+A cover image goes in the header as `image:` and `imageAlt:`. It shows under the title.
+
 ## Everything else
 
 Standard Markdown works too: **bold**, *italic*, [links](https://katex.org/docs/supported.html), lists, quotes and tables.

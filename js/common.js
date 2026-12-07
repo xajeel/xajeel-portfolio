@@ -11,7 +11,7 @@
     if (!el) return;
     el.innerHTML = `
       <a class="skip" href="#main">Skip to content</a>
-      <div class="promo" id="promo"><span>Writing about vision, 3D and LLM systems, with the maths left in.</span> <a href="blog.html">Read the blog</a></div>
+      <div class="promo" id="promo"><span>Writing about LLM applications, production agentic systems and distributed agents.</span> <a href="blog.html">Read the blog</a></div>
       <nav class="nav" aria-label="Main">
         <div class="nav-inner">
           <a class="brand" href="index.html" aria-label="${esc(S.name)}, home">
@@ -68,9 +68,10 @@
     const el = document.getElementById("site-footer");
     if (!el) return;
     const year = new Date().getFullYear();
-    const projectLinks = window.PROJECTS.map(
-      (p) => `<li><a href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a></li>`,
-    ).join("");
+    const projectLinks =
+      window.PROJECTS.slice(0, 5)
+        .map((p) => `<li><a href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a></li>`)
+        .join("") + `<li><a href="projects.html">All projects</a></li>`;
     el.innerHTML = `
       <footer class="footer grid-bg">
         <div class="footer-pixels">${pixels(8, 30, 7)}</div>
@@ -143,6 +144,8 @@
       date: meta.date || "",
       tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [],
       draft: meta.draft === true,
+      image: meta.image || "",
+      imageAlt: meta.imageAlt || "",
       minutes: Math.max(1, Math.round(words / 220)),
       body,
     };
@@ -275,6 +278,26 @@
       style: `--art-bg:${t.bg};--art-line:${t.line};--art-strong:${t.strong}`,
       html: `<div class="art">${(ARTS[p.art] || ARTS.splat)()}</div>`,
     };
+  };
+
+  /* ---------- Project card: used by the home grid and projects.html ---------- */
+  // A project with `image` shows that picture; otherwise its built-in `art` mock-up.
+  window.projectCard = (p, featured = false) => {
+    const art = window.projectArt(p);
+    const visual = p.image
+      ? `<div class="proj-art has-img"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" loading="lazy" decoding="async"></div>`
+      : `<div class="proj-art" style="${art.style}" aria-hidden="true">${art.html}</div>`;
+    return `
+    <article class="proj${featured ? " featured" : ""}">
+      <div class="proj-text">
+        <p class="eyebrow">${esc(p.area)}</p>
+        <h3><a href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a></h3>
+        <p>${esc(p.tagline)}</p>
+        <ul class="chips">${p.stack.slice(0, 4).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+        <a class="link-arrow" href="project.html?p=${esc(p.slug)}" aria-label="Read about ${esc(p.title)}">Read more</a>
+      </div>
+      ${visual}
+    </article>`;
   };
 
   window.logoTile = (e, cls = "logo-tile") =>

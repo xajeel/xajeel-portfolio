@@ -957,6 +957,18 @@ ol {
   border-left: 1px solid var(--line);
 }
 
+/* Project feature image: fills the art area, cropped from the centre */
+.proj-art.has-img {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.proj-art.has-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Project art: product-style mock-ups on a colour block */
 .art {
   position: relative;
@@ -1251,6 +1263,44 @@ ol {
   background: var(--art-bg, var(--panel));
   overflow: hidden;
 }
+.big-art.has-img {
+  height: auto;
+  margin: 0;
+  border-color: var(--line);
+  background: var(--panel);
+}
+.big-art.has-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Architecture diagrams under "How it works" */
+.arch {
+  margin: 64px 0 0;
+}
+.arch + .arch {
+  margin-top: 40px;
+}
+.arch a {
+  display: block;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.arch a:hover {
+  border-color: var(--line-2);
+}
+.arch img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arch figcaption,
+.figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
 .stack-table {
   width: 100%;
   border-collapse: collapse;
@@ -1372,6 +1422,24 @@ ol {
   margin: 2.4em 0;
 }
 .prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+.prose .figure {
+  margin: 2em 0;
+}
+.prose .figure img {
+  width: 100%;
+}
+.post-cover {
+  margin: 40px 0 0;
+}
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
 }
 .prose table {
