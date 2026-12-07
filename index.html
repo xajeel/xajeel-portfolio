@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Sajeel, AI Engineer</title>
+    <meta
+      name="description"
+      content="AI engineer building computer vision, 3D reconstruction and LLM agent systems, from training loop to production API."
+    />
+    <meta property="og:title" content="Muhammad Sajeel, AI Engineer" />
+    <meta property="og:description" content="Computer vision, 3D reconstruction and LLM agent systems, shipped to production." />
+    <meta property="og:image" content="images/hero.jpg" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono&family=Urbanist:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-label="Introduction">
+        <div class="wrap hero-inner">
+          <div>
+            <h1 aria-label="AI Engineer who ships computer vision, 3D reconstruction, LLM agents and production systems">
+              <span aria-hidden="true">
+                <span class="line">AI Engineer</span>
+                <span class="line">who ships</span>
+                <span class="line"><span class="slot"><span class="word">computer vision</span><span class="deco"></span></span></span>
+              </span>
+            </h1>
+            <p class="lead">
+              I'm Muhammad Sajeel. I build computer vision, 3D reconstruction and LLM agent systems, and run them in
+              production.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-dark" href="assets/Muhammad-Sajeel-CV.pdf" download>Download CV <span class="chev" aria-hidden="true"></span></a>
+              <a class="btn btn-line" href="#contact">Get in touch</a>
+            </div>
+            <ul class="socials" id="hero-socials" aria-label="Elsewhere"></ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="grid-bg" aria-hidden="true"></div>
+            <span class="hero-chip" aria-hidden="true">$ python build.py</span>
+            <figure class="hero-photo" style="margin: 0">
+              <img src="images/hero.jpg" alt="Muhammad Sajeel speaking on stage with a microphone" width="720" height="962" />
+            </figure>
+            <div class="hero-card">
+              <div class="row">
+                <span class="eyebrow">Now</span>
+                <span class="ok">Since Dec 2025</span>
+              </div>
+              <p><strong>AI Engineer at Eraviya Solutions</strong><br />Voice AI and multi-agent systems</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section class="tools" aria-label="Tools">
+        <div class="wrap">
+          <p class="eyebrow">Tools I build and ship with</p>
+          <div class="marquee" id="tools-marquee"></div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <div class="wrap exp">
+          <div class="exp-aside">
+            <div class="exp-portrait">
+              <div class="grid-bg" aria-hidden="true"></div>
+              <img src="images/portrait.jpg" alt="Portrait of Muhammad Sajeel" width="640" height="640" loading="lazy" />
+            </div>
+            <h2 class="h-section" id="exp-title" style="margin-top: 40px">Experience</h2>
+            <p class="lead">Trained as a physicist, now building and running AI systems in production.</p>
+          </div>
+
+          <div class="exp-timeline" id="exp-timeline" style="position: relative">
+            <article class="live" aria-label="Highlight">
+              <div class="live-row">
+                <span class="swap" data-f="logo"></span>
+                <span class="swap company" data-f="company"></span>
+                <span class="grow"></span>
+                <span class="swap pill-wrap" data-f="tag"></span>
+                <span class="swap eyebrow" data-f="period"></span>
+              </div>
+              <div class="live-row">
+                <span class="swap highlight" data-f="highlight"></span>
+                <span class="grow"></span>
+                <span class="swap" data-f="role" style="color: var(--muted)"></span>
+              </div>
+            </article>
+            <ol class="timeline" id="timeline"></ol>
+            <svg class="wires" aria-hidden="true"></svg>
+            <span class="hub" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.2 1.5L3.5 9h3.8l-1 5.5L12.5 7H8.6z" /></svg></span>
+            <span class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects" aria-labelledby="proj-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="h-section" id="proj-title">Projects</h2>
+              <p class="lead">From research prototype to production API.</p>
+            </div>
+          </div>
+          <div class="proj-grid" id="project-grid"></div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section class="section" id="blog" aria-labelledby="blog-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="h-section" id="blog-title">Writing</h2>
+              <p class="lead">Technical posts on vision, 3D and LLM systems, with the maths left in.</p>
+            </div>
+            <a class="btn btn-line" href="blog.html">All posts <span class="chev" aria-hidden="true"></span></a>
+          </div>
+          <ul class="posts" id="post-list"><li class="empty">Loading posts…</li></ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact grid-bg" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div class="contact-card">
+            <h2 class="h-section" id="contact-title">Let's build something</h2>
+            <p class="lead">Hiring for AI engineering, or have a vision or LLM problem? Email is the quickest way to reach me.</p>
+            <a class="contact-mail" href="mailto:sajeel135@gmail.com">sajeel135@gmail.com</a>
+            <div class="hero-actions">
+              <a class="btn btn-dark" href="mailto:sajeel135@gmail.com">Email me <span class="chev" aria-hidden="true"></span></a>
+              <a class="btn btn-line" href="https://www.linkedin.com/in/msajeel/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn btn-line" href="https://github.com/xajeel" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

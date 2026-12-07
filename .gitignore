@@ -1,0 +1,6 @@
+# Local Claude Code settings
+.claude/
+
+# PDFs the site does not link to (only assets/Muhammad-Sajeel-CV.pdf is used)
+assets/Muhammad Sajeel.pdf
+assets/certificates/
