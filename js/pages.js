@@ -146,7 +146,7 @@
           <p class="eyebrow" style="margin-top:40px">${window.formatDate(post.date)}</p>
           <h1>${esc(post.title)}</h1>
           ${post.description ? `<p class="lead">${esc(post.description)}</p>` : ""}
-          <p class="eyebrow article-meta">${esc(window.SITE.name)} / ${post.minutes} min read${post.tags.length ? ` / ${post.tags.map(esc).join(", ")}` : ""}</p>
+          <p class="eyebrow article-meta"><img class="byline-avatar" src="${esc(window.SITE.avatar)}" alt="" width="32" height="32"><span>${esc(window.SITE.name)} / ${post.minutes} min read${post.tags.length ? ` / ${post.tags.map(esc).join(", ")}` : ""}</span></p>
         </header>
         ${post.image ? `<figure class="post-cover"><img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" decoding="async"></figure>` : ""}
         <div class="prose">${renderMarkdown(post.body)}</div>

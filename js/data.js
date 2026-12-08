@@ -12,6 +12,7 @@ window.SITE = {
   github: "https://github.com/xajeel",
   x: "", // your X profile, e.g. "https://x.com/<handle>"; the X icon shows once this is set
   cv: "assets/Muhammad-Sajeel-CV.pdf",
+  avatar: "images/avatar.webp", // small photo next to your name on blog posts
 };
 
 window.EXPERIENCE = [
