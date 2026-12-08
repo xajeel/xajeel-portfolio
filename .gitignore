@@ -4,3 +4,6 @@
 # PDFs the site does not link to (only assets/Muhammad-Sajeel-CV.pdf is used)
 assets/Muhammad Sajeel.pdf
 assets/certificates/
+# Original photos kept locally; the site uses the smaller copies made from them
+images/dp01 Image.png
+images/image02.png

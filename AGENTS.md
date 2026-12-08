@@ -34,12 +34,15 @@ js/data.js          all content: SITE, EXPERIENCE, PROJECTS, TOOLS
 js/common.js        header, footer, project cards, post loading
 js/home.js          home page rendering and animations
 js/pages.js         project, projects, blog and post pages; Markdown + KaTeX rendering
+js/flow.js          interactive architecture diagrams on project pages
 css/style.css       all styles
 blog/posts/*.md     blog posts
 blog/posts.json     which posts are published
 images/projects/<slug>/   project images
 images/blog/<slug>/       blog images
+data/downloads/     saved PyPI download counts for project stats
 scripts/to-webp.py  image converter
+scripts/pypi-downloads.py  saves PyPI download counts
 ```
 
 ## Add a project
@@ -62,13 +65,16 @@ Order matters:
 | `tagline` | yes | One sentence for the card: what it does. |
 | `overview` | yes | Two or three sentences at the top of the project page. |
 | `context` | yes | Where and when it was built, e.g. `"Built at Eraviya Solutions, 2026"`. |
-| `pipeline` | yes | 3 to 6 short steps for "How it works", e.g. `["Phone call", "Speech to text", "Agent", "Text to speech"]`. |
+| `pipeline` | no | 3 to 6 short steps, e.g. `["Phone call", "Speech to text", "Agent", "Text to speech"]`. Not shown on the page at the moment. |
 | `built` | yes | 3 to 6 sentences on what the owner did, starting with a verb ("Designed…", "Deployed…"). |
 | `stack` | yes | Tools used. The card shows the first four. |
-| `art` | yes | Built-in illustration used when there is no `image`: `"splat"`, `"scan"`, `"doc"`, `"wave"` or `"graph"`. |
+| `art` | yes | Built-in illustration used when there is no `image`: `"splat"`, `"scan"`, `"doc"`, `"wave"`, `"graph"` or `"ledger"`. |
 | `image` | no | Feature image path. It replaces the illustration on the card and at the top of the project page. |
 | `imageAlt` | with `image` | What the image shows, for screen readers. |
-| `architecture` | no | List of architecture diagrams, shown under "How it works". |
+| `architecture` | no | List of architecture diagrams, shown in the "How it works" section. Without diagrams or `flow`, the page has no "How it works" section. |
+| `flow` | no | Interactive architecture diagram drawn in code (`js/flow.js`), shown in "How it works" in place of the images; the first image becomes an "Open the diagram as an image" link. It lists `groups`, `nodes` (each with the `title`, `kind` and `text` shown when clicked), `edges` (SVG paths in a 1000 × 500 box) and `flows` (steps along edges, animated). Copy the Bug Ledger entry as a starting point. |
+| `repo` | no | Link to the code, e.g. `"https://github.com/xajeel/bugledger-mcp"`. Adds a "View code on GitHub" button to the project page. |
+| `stats` | no | Numbers shown under the overview in the hero gradient, e.g. `[{ value: "8", label: "MCP tools" }]`. Use `{ pypi: "<package>", label: "package installs from PyPI" }` to show the saved download count, rounded down (595 shows as "590+"; see [PyPI downloads](#pypi-downloads)). Only use numbers the owner gave or that can be checked. |
 
 Each `architecture` item looks like this:
 
@@ -132,6 +138,18 @@ The feature image is the picture on the project card.
 - Convert with `python3 scripts/to-webp.py architecture.png --out images/projects/<slug>/`.
 - The default maximum width is 1600 px. For very detailed diagrams, use `--max-width 2400`.
 - Add them to `architecture` with the `width` and `height` the script printed.
+
+### PyPI downloads
+
+A `stats` item with `pypi` reads `data/downloads/<package>.js`. The browser can't read pypistats.org directly, so the count is saved in the repo, as a small script so it also works when a page is opened from disk. To add or update it:
+
+```bash
+python3 scripts/pypi-downloads.py <package>
+```
+
+- It saves daily downloads without mirrors, the count of real installs.
+- pypistats keeps only the last 180 days. The script keeps the days already in the file, so run it at least every few months to keep the full total.
+- Commit the file after running it.
 
 ## Add a blog post
 

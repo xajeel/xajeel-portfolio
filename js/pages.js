@@ -21,7 +21,7 @@
     const visual = p.image
       ? `<figure class="big-art has-img"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || "")}" decoding="async"></figure>`
       : `<div class="big-art" style="${art.style}" aria-hidden="true">${art.html}</div>`;
-    // Architecture diagrams under "How it works". Each opens full size in a new tab.
+    // "How it works": the interactive diagram (p.flow) or the architecture images.
     const diagrams = (p.architecture || [])
       .map(
         (d) => `
@@ -33,6 +33,18 @@
         </figure>`,
       )
       .join("");
+    const imageLink = p.architecture?.[0]
+      ? `<a class="flow-image-link" href="${esc(p.architecture[0].src)}" target="_blank" rel="noopener">Open the diagram as an image</a>`
+      : "";
+    const how =
+      p.flow || diagrams
+        ? `<section class="section how-section">
+        <div class="wrap">
+          <h2 class="h-section">How it works</h2>
+          <div class="how-body" id="how">${p.flow ? `<div class="flow"></div>${imageLink}` : diagrams}</div>
+        </div>
+      </section>`
+        : "";
     el.innerHTML = `
       <section class="page-hero">
         <div class="wrap page-hero-inner two-col" style="align-items:end">
@@ -41,20 +53,29 @@
             <p class="eyebrow" style="margin-top:40px">${esc(p.area)}</p>
             <h1>${esc(p.title)}</h1>
             <p class="lead">${esc(p.overview)}</p>
+            ${
+              p.stats
+                ? `<ul class="proj-stats">${p.stats
+                    .map(
+                      (st, i) =>
+                        `<li data-stat="${i}"><span class="stat-num">${st.value ? esc(st.value) : "&nbsp;"}</span><span class="stat-label">${esc(st.label)}</span></li>`,
+                    )
+                    .join("")}</ul>`
+                : ""
+            }
             <p class="eyebrow" style="margin-top:24px">${esc(p.context)}</p>
+            ${
+              p.repo
+                ? `<a class="btn btn-line repo-link" href="${esc(p.repo)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${window.ICONS.github[1]}"/></svg>View code on GitHub</a>`
+                : ""
+            }
           </div>
           ${visual}
         </div>
       </section>
+      ${how}
       <section class="section">
-        <div class="wrap">
-          <h2 class="h-section" style="margin-bottom:48px">How it works</h2>
-          <ol class="steps">${p.pipeline.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-          ${diagrams}
-        </div>
-      </section>
-      <section class="section">
-        <div class="wrap two-col">
+        <div class="wrap two-col built">
           <div>
             <h2 class="h-section" style="margin-bottom:36px">What I built</h2>
             <ul class="ticks">${p.built.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
@@ -71,6 +92,46 @@
           <strong>${esc(next.title)}</strong>
         </a>
       </div>`;
+    // Stats that come from the saved PyPI download count.
+    (p.stats || []).forEach(async (st, i) => {
+      if (!st.pypi) return;
+      const li = el.querySelector(`[data-stat="${i}"]`);
+      const data = await loadDownloads(st.pypi);
+      if (!data) return li.remove();
+      const total = data.daily.reduce((sum, [, n]) => sum + n, 0);
+      const step = total >= 1000 ? 100 : 10;
+      li.querySelector(".stat-num").textContent = `${(Math.floor(total / step) * step).toLocaleString("en-GB")}+`;
+    });
+    // Interactive diagram: drawn straight away, animated only while it is on screen.
+    const howEl = document.getElementById("how");
+    if (howEl && p.flow && window.renderFlow) {
+      const diagram = window.renderFlow(howEl.querySelector(".flow"), p.flow);
+      let on = false;
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !on) diagram.start();
+        else if (!entry.isIntersecting && on) diagram.stop();
+        on = entry.isIntersecting;
+      }).observe(howEl);
+    }
+  }
+
+  // Saved PyPI download counts (data/downloads/<package>.js, from scripts/pypi-downloads.py),
+  // loaded as a script (not fetch) so they also work when the page is opened from disk.
+  const downloadsCache = {};
+  function loadDownloads(pkg) {
+    downloadsCache[pkg] =
+      downloadsCache[pkg] ||
+      new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = `data/downloads/${encodeURIComponent(pkg)}.js`;
+        s.onload = () => {
+          const d = (window.DOWNLOADS || {})[pkg];
+          resolve(d && d.daily && d.daily.length ? d : null);
+        };
+        s.onerror = () => resolve(null);
+        document.head.appendChild(s);
+      });
+    return downloadsCache[pkg];
   }
 
   /* ---------- All projects: same grid as the home page ---------- */

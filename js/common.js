@@ -185,6 +185,7 @@
     doc: { bg: "#ffe6c9", line: "#f0b77a", strong: "#e0803a" },
     wave: { bg: "#dcf0ff", line: "#93cbf1", strong: "#1f78c1" },
     graph: { bg: "#ffe3ef", line: "#f3a6c8", strong: "#d63f86" },
+    ledger: { bg: "#d8f5e7", line: "#86d5af", strong: "#2e9e6b" },
   };
 
   function splats() {
@@ -270,6 +271,30 @@
             .join("")}
         </div>
       </div>`,
+    // A small version of the Bug Ledger architecture: client, server tools, local ledger.
+    ledger: () => `
+      <div class="blocks"><i></i><i></i><i></i></div>
+      <div class="card" style="left:10%;top:16%;width:80%">
+        <div class="card-head"><span class="art-brand"><img src="images/projects/bugledger-mcp/mark.svg" alt="" width="18" height="18">Bug Ledger</span><span class="ok">Local</span></div>
+        <div style="padding:10px 10px 8px">
+          <svg class="mini-arch" viewBox="0 0 320 132" width="100%" aria-hidden="true">
+            <rect x="104" y="4" width="110" height="124" class="ma-group"/>
+            <text x="112" y="17" class="ma-cap">mcp server</text>
+            <rect x="4" y="46" width="76" height="40" class="ma-box"/>
+            <text x="42" y="64" class="ma-t">Claude</text><text x="42" y="77" class="ma-t">Code</text>
+            <rect x="114" y="26" width="90" height="26" class="ma-box"/><text x="159" y="43" class="ma-s">get_patterns</text>
+            <rect x="114" y="61" width="90" height="26" class="ma-box ma-on"/><text x="159" y="78" class="ma-s">search_bugs</text>
+            <rect x="114" y="96" width="90" height="26" class="ma-box"/><text x="159" y="113" class="ma-s">record_bug</text>
+            <path d="M80,66 H96 V39 H114 M96,66 H114 M96,66 V109 H114" class="ma-edge"/>
+            <path d="M80,66 H96 V74 H114" class="ma-edge ma-hot"/>
+            <path d="M204,39 H220 V66 H238 M204,109 H220 V66" class="ma-edge"/>
+            <path d="M204,74 H220 V66 H238" class="ma-edge ma-hot"/>
+            <path d="M238,44 V90 A37,8 0 0 0 312,90 V44" class="ma-db"/><ellipse cx="275" cy="44" rx="37" ry="8" class="ma-db"/>
+            <text x="275" y="72" class="ma-t">ledger.db</text><text x="275" y="85" class="ma-s">SQLite</text>
+            <circle cx="96" cy="70" r="4" class="ma-dot"/>
+          </svg>
+        </div>
+      </div>`,
   };
 
   window.projectArt = (p) => {
@@ -311,6 +336,7 @@
     linkedin: ["LinkedIn", "M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"],
     x: ["X", "M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"],
   };
+  window.ICONS = ICONS;
   window.socialLinks = () =>
     Object.entries(ICONS)
       .filter(([k]) => window.SITE[k])

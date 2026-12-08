@@ -61,7 +61,7 @@ All the content lives in `js/data.js`:
 
 - `SITE`: your name, role, email, links and the CV path.
 - `EXPERIENCE`: the timeline entries, newest first.
-- `PROJECTS`: the project cards and pages. The home page shows the first five; `projects.html` shows all of them. Each project can have a feature `image` and `architecture` diagrams; see [AGENTS.md](AGENTS.md).
+- `PROJECTS`: the project cards and pages. The home page shows the first five; `projects.html` shows all of them. Each project can have a feature `image`, `architecture` diagrams or an interactive `flow` diagram, a GitHub `repo` link and `stats`; see [AGENTS.md](AGENTS.md).
 - `TOOLS`: the scrolling tools strip under the hero. Each tool has a name and an `icon`: an official logo saved in `images/tools/` (LangChain, LangGraph, Google Cloud, Vertex AI) or a Devicon / Simple Icons CDN URL. Large Language Models uses a drawn `glyph` from `js/home.js`.
 - `SITE.x`: your X profile link. The X icon in the hero appears once it is set.
 
@@ -87,10 +87,12 @@ js/data.js         content
 js/common.js       header, footer and the post loader
 js/home.js         home page rendering and animations
 js/pages.js        project, blog and post pages
+js/flow.js         interactive architecture diagrams on project pages
 blog/posts/        Markdown posts
 blog/posts.json    which posts are published
 images/            photos, logos, tool icons, and project and blog images (WebP)
 scripts/to-webp.py converts images to WebP
+scripts/pypi-downloads.py  saves PyPI download counts to data/downloads/
 AGENTS.md          how to add projects and posts (for people and AI agents)
 assets/            CV and certificate
 ```
